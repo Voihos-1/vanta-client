@@ -25,6 +25,9 @@ public class Module {
         return setting;
     }
 
+    /** For simple modules built without a subclass; call before registering. */
+    public final void attach(Setting<?> setting) { settings.add(setting); }
+
     public final String id() { return id; }
     public final Category category() { return category; }
     public final List<Setting<?>> settings() { return Collections.unmodifiableList(settings); }

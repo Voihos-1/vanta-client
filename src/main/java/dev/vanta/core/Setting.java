@@ -15,6 +15,8 @@ public final class Setting<T> {
     private final UnaryOperator<T> validator;
     private T value;
     private Runnable listener = () -> {};
+    private double min, max;
+    private List<String> options = List.of();
 
     private Setting(String key, T fallback, Function<JsonElement, T> reader,
                     Function<T, JsonElement> writer, UnaryOperator<T> validator) {
@@ -34,10 +36,14 @@ public final class Setting<T> {
     }
 
     public static Setting<Double> number(String key, double fallback, double min, double max) {
-        return new Setting<>(key, fallback, JsonElement::getAsDouble, JsonPrimitive::new, v -> {
+        Setting<Double> setting = new Setting<>(key, fallback, JsonElement::getAsDouble, JsonPrimitive::new, v -> {
             if (!Double.isFinite(v)) throw new IllegalArgumentException("not finite");
             return Math.max(min, Math.min(max, v));
         });
+        Setting<Double> typed = setting;
+        ((Setting<?>) typed).min = min;
+        ((Setting<?>) typed).max = max;
+        return typed;
     }
 
     public static Setting<String> text(String key, String fallback) {
@@ -45,10 +51,12 @@ public final class Setting<T> {
     }
 
     public static Setting<String> choice(String key, String fallback, List<String> options) {
-        return new Setting<>(key, fallback, JsonElement::getAsString, JsonPrimitive::new, v -> {
+        Setting<String> setting = new Setting<>(key, fallback, JsonElement::getAsString, JsonPrimitive::new, v -> {
             if (!options.contains(v)) throw new IllegalArgumentException("unknown option " + v);
             return v;
         });
+        ((Setting<?>) setting).options = List.copyOf(options);
+        return setting;
     }
 
     /** ARGB color. */
@@ -58,6 +66,9 @@ public final class Setting<T> {
 
     public String key() { return key; }
     public T get() { return value; }
+    public double min() { return min; }
+    public double max() { return max; }
+    public List<String> options() { return options; }
 
     public void set(T next) {
         T checked = validator.apply(next);

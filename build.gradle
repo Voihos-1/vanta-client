@@ -5,6 +5,21 @@ loom {
     mods { vanta { sourceSet sourceSets.main; sourceSet sourceSets.client } }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "vanta-test"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+        clearRunDirectory = false
+    }
+}
+
+// the client test calls into the client source set
+sourceSets.gametest.compileClasspath += sourceSets.client.output
+sourceSets.gametest.runtimeClasspath += sourceSets.client.output
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"

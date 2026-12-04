@@ -30,6 +30,8 @@ public final class HudLayout {
 
     public Element get(String id) { return elements.getOrDefault(id, Element.DEFAULT); }
 
+    public boolean has(String id) { return elements.containsKey(id); }
+
     public void put(String id, Element element) {
         if (!element.equals(elements.put(id, element))) listener.run();
     }
