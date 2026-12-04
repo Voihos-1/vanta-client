@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "vanta",
+  "version": "${version}",
+  "name": "VANTA CLIENT",
+  "description": "Modular client with persistent configuration.",
+  "authors": ["Voihos"],
+  "environment": "client",
+  "entrypoints": { "client": ["dev.vanta.client.VantaClient"] },
+  "mixins": ["vanta.client.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}

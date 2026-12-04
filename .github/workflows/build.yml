@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/cache@v4
+        with: { path: ~/.gradle/caches, key: "gradle-${{ hashFiles('gradle.properties', 'build.gradle') }}" }
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: 'microsoft' }
+      - run: chmod +x gradlew && ./gradlew build
+      - name: launch Minecraft and configure
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
+      - name: launch Minecraft again and verify persistence
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
+      - uses: actions/upload-artifact@v7
+        with: { name: vanta-client, path: "build/libs/*.jar" }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: screenshots, path: "build/run/**/*.png" }

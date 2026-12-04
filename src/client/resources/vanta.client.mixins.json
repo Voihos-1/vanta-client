@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.vanta.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CameraMixin", "KeyMappingMixin", "LightmapMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
