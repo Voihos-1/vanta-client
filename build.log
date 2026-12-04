@@ -1,0 +1,16 @@
+PASS  restart in a new JVM restores everything
+PASS  autosaved data survives halt() with no shutdown
+PASS  files stay readable after repeated forced kills
+PASS  debounce, max delay
+PASS  corrupted profile recovers from backup and keeps a copy
+PASS  empty file with no backup resets to defaults
+PASS  newer-version file is never overwritten
+PASS  invalid and unknown values
+PASS  failing module is isolated and keeps the saved choice
+PASS  1000 toggle cycles stay balanced
+PASS  keybind conflicts are never silent
+PASS  HUD layout survives resizing
+PASS  profile create/rename/duplicate/export/import/delete
+PASS  server profile is temporary and restored on leave/restart
+14 passed, 0 failed
+BUILD SUCCESSFUL in 31s

@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "data": {
+    "name": "Default",
+    "modules": {
+      "fullbright": {
+        "enabled": false,
+        "settings": {}
+      },
+      "zoom": {
+        "enabled": false,
+        "settings": {
+          "factor": 4.0
+        }
+      },
+      "crosshair": {
+        "enabled": false,
+        "settings": {
+          "size": 5.0,
+          "gap": 2.0,
+          "color": -16718337
+        }
+      },
+      "keystrokes": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "fps": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "clock": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "coordinates": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "direction": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "speed": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "sprint": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "elytra": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "cps": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "armor": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "totems": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "ping": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "server": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      },
+      "session": {
+        "enabled": false,
+        "settings": {
+          "color": -1,
+          "shadow": true,
+          "background": true
+        }
+      }
+    },
+    "keybinds": {
+      "binds": {},
+      "sharedKeys": []
+    },
+    "hud": {},
+    "theme": {},
+    "gui": {}
+  }
+}

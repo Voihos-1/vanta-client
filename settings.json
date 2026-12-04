@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "data": {
+    "selectedProfile": "p-mine",
+    "defaultProfile": "default",
+    "autoSwitch": false,
+    "bindings": {}
+  }
+}
