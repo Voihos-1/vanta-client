@@ -23,7 +23,26 @@ public final class VantaClient implements ClientModInitializer {
     private static VantaCore core;
     public static KeyMapping openKey;
     public static KeyMapping zoomKey;
-    private final Set<String> held = new HashSet<>();
+    private static final Set<String> HELD = new HashSet<>();
+
+    /** Called by the input mixin on every key or mouse state change. */
+    public static void onKey(InputConstants.Key key, boolean down) {
+        if (core == null) return;
+        String name = key.getName();
+        if (!down) {
+            HELD.remove(name);
+            return;
+        }
+        // key repeat reports "down" again; only the first one counts
+        if (!HELD.add(name) || Minecraft.getInstance().gui.screen() != null) return;
+        for (String id : core.keybinds.actionsFor(name)) {
+            for (Module module : core.modules.all()) {
+                if (!module.id().equals(id)) continue;
+                core.modules.setEnabled(id, !module.isEnabled());
+                Hud.notify(Modules.title(id) + (module.isEnabled() ? " enabled" : " disabled"));
+            }
+        }
+    }
 
     /** Null if storage could not be opened; every caller must tolerate that. */
     public static VantaCore core() { return core; }
@@ -74,23 +93,6 @@ public final class VantaClient implements ClientModInitializer {
         core.tick();
         while (openKey.consumeClick()) {
             if (mc.gui.screen() == null) mc.gui.setScreen(new ClickGui());
-        }
-        for (Module module : core.modules.all()) {
-            String key = core.keybinds.keyOf(module.id()).orElse(null);
-            if (key == null) continue;
-            boolean down;
-            try {
-                InputConstants.Key parsed = InputConstants.getKey(key);
-                down = InputConstants.isKeyDown(mc.getWindow(), parsed.getValue());
-            } catch (RuntimeException e) {
-                continue; // unknown key name in a hand-edited file
-            }
-            if (!down) {
-                held.remove(module.id());
-            } else if (held.add(module.id()) && mc.gui.screen() == null) {
-                core.modules.setEnabled(module.id(), !module.isEnabled());
-                Hud.notify(Modules.title(module.id()) + (module.isEnabled() ? " enabled" : " disabled"));
-            }
         }
     }
 }

@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/cache@v4
+        with: { path: ~/.gradle/caches, key: "gradle-${{ hashFiles('gradle.properties', 'build.gradle') }}" }
       - uses: actions/setup-java@v5
         with: { java-version: '25', distribution: 'microsoft' }
       - run: chmod +x gradlew && set -o pipefail && ./gradlew build 2>&1 | tee build.log
@@ -19,7 +21,7 @@ jobs:
         name: collect diagnostics
         run: |
           mkdir -p probe
-          for f in build.log game1.log game2.log; do [ -f $f ] && grep -E 'SELFTEST|PASS|FAIL|passed|error:|ERROR|Exception|Caused by|BUILD|warning: \[|^\s+at dev\.|symbol:|location:|\^' $f | head -150 > probe/$f; done
+          for f in build.log game1.log game2.log; do [ -f $f ] && grep -E 'SELFTEST|PASS|FAIL|passed|error:|ERROR|Exception|Caused by|BUILD|warning: \[|^\s+at dev\.|symbol:|location:|\^' $f | cut -c1-250 | head -150 > probe/$f; done
           find build/run -name '*.png' -exec cp {} probe/ \; || true
           find build/run -path '*config/vanta/*.json' -not -path '*backups*' -exec cp {} probe/ \; || true
       - if: always()
