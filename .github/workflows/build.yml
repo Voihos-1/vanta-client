@@ -1,7 +1,5 @@
 name: build
 on: [push, workflow_dispatch]
-permissions:
-  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -12,23 +10,13 @@ jobs:
         with: { path: ~/.gradle/caches, key: "gradle-${{ hashFiles('gradle.properties', 'build.gradle') }}" }
       - uses: actions/setup-java@v5
         with: { java-version: '25', distribution: 'microsoft' }
-      - run: chmod +x gradlew && set -o pipefail && ./gradlew build 2>&1 | tee build.log
-      - name: launch Minecraft, configure
-        run: set -o pipefail && xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest 2>&1 | tee game1.log
-      - name: launch Minecraft again, verify persistence
-        run: set -o pipefail && xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest 2>&1 | tee game2.log
-      - if: always()
-        name: collect diagnostics
-        run: |
-          mkdir -p probe
-          for f in build.log game1.log game2.log; do [ -f $f ] && grep -E 'SELFTEST|PASS|FAIL|passed|error:|ERROR|Exception|Caused by|BUILD|warning: \[|^\s+at dev\.|symbol:|location:|\^' $f | cut -c1-250 | head -150 > probe/$f; done
-          find build/run -name '*.png' -exec cp {} probe/ \; || true
-          find build/run -path '*config/vanta/*.json' -not -path '*backups*' -exec cp {} probe/ \; || true
-      - if: always()
-        name: publish diagnostics
-        run: |
-          cd probe && git init -q && git checkout -qb ci-diagnostics && git add . 
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "diagnostics for ${GITHUB_SHA}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-diagnostics
+      - run: chmod +x gradlew && ./gradlew build
+      - name: launch Minecraft and configure
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
+      - name: launch Minecraft again and verify persistence
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
       - uses: actions/upload-artifact@v7
-        with: { name: vanta-client, path: build/libs/ }
+        with: { name: vanta-client, path: "build/libs/*.jar" }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: screenshots, path: "build/run/**/*.png" }

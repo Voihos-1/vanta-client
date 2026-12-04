@@ -11,6 +11,9 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -81,9 +84,34 @@ public final class ClientTest implements FabricClientGameTest {
             context.waitForScreen(ClickGui.class);
             context.waitTicks(5);
             context.takeScreenshot("4-clickgui");
+
+            // Click the first switch (Fullbright) off and on again.
+            for (boolean expected : new boolean[] {false, true}) {
+                context.runOnClient(mc -> {
+                    Screen screen = mc.gui.screen();
+                    int w = Math.min(420, screen.width - 12), h = Math.min(250, screen.height - 12);
+                    int right = (screen.width - w) / 2 + w - 6, top = (screen.height - h) / 2 + 22;
+                    screen.mouseClicked(click(right - 18, top + 8), false);
+                });
+                context.waitTicks(2);
+                check(core.modules.get("fullbright").isEnabled() == expected, "click toggle " + expected);
+            }
             context.setScreen(() -> new HudEditor(null));
             context.waitTicks(5);
             context.takeScreenshot("5-hud-editor");
+
+            // Drag the coordinates box, then restore the position the restart check expects.
+            context.runOnClient(mc -> {
+                Screen screen = mc.gui.screen();
+                var before = core.hud.get("coordinates");
+                // a point just inside the box: its top-left is a fraction of the free space
+                double x = before.fx() * (screen.width - 100) + 20, y = before.fy() * (screen.height - 21) + 5;
+                check(screen.mouseClicked(click(x, y), false), "editor did not pick up the box");
+                screen.mouseDragged(click(x - 60, y + 30), -60, 30);
+                screen.mouseReleased(click(x - 60, y + 30));
+                check(!core.hud.get("coordinates").equals(before), "drag did not move");
+                core.hud.put("coordinates", before);
+            });
             context.setScreen(() -> null);
         }
     }
@@ -102,6 +130,10 @@ public final class ClientTest implements FabricClientGameTest {
             context.takeScreenshot("6-after-restart");
         }
         for (String module : MODULES) check(core.modules.get(module).isEnabled(), "lost after leaving world: " + module);
+    }
+
+    private static MouseButtonEvent click(double x, double y) {
+        return new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0));
     }
 
     private static void check(boolean ok, String what) {

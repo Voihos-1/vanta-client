@@ -34,8 +34,8 @@ public final class HudEditor extends Screen {
             Hud.draw(g, box);
             g.outline(box.x(), box.y(), (int) (box.width() * box.scale()), (int) (box.height() * box.scale()), Theme.accent());
         }
-        g.centeredText(font, "Drag: move | Wheel: size | Right click: reset | R: reset all | Esc: back",
-            width / 2, height - 14, 0xFFFFFFFF);
+        g.centeredText(font, "Drag: move | Wheel: size", width / 2, height - 24, 0xFFFFFFFF);
+        g.centeredText(font, "Right click: reset | R: reset all | Esc: back", width / 2, height - 12, 0xFFFFFFFF);
     }
 
     private Hud.Box at(double x, double y) {
