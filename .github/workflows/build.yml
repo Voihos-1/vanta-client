@@ -19,7 +19,6 @@ jobs:
         name: collect diagnostics
         run: |
           mkdir -p probe
-          J=$(find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' | tr '\n' ':'); javap -cp "$J" net.minecraft.client.renderer.GameRenderer | grep -i camera > probe/camera.txt || true
           for f in build.log game1.log game2.log; do [ -f $f ] && grep -E 'SELFTEST|PASS|FAIL|passed|error:|ERROR|Exception|Caused by|BUILD|warning: \[|^\s+at dev\.|symbol:|location:|\^' $f | head -150 > probe/$f; done
           find build/run -name '*.png' -exec cp {} probe/ \; || true
           find build/run -path '*config/vanta/*.json' -not -path '*backups*' -exec cp {} probe/ \; || true

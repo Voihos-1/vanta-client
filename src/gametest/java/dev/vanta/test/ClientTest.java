@@ -69,10 +69,10 @@ public final class ClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             check(core.modules.get("fps").isEnabled(), "keybind did not enable");
 
-            float normal = context.computeOnClient(mc -> mc.gameRenderer.getMainCamera().getFov());
+            float normal = context.computeOnClient(mc -> mc.gameRenderer.mainCamera().getFov());
             context.getInput().holdKey(VantaClient.zoomKey);
             context.waitTicks(10);
-            float zoomed = context.computeOnClient(mc -> mc.gameRenderer.getMainCamera().getFov());
+            float zoomed = context.computeOnClient(mc -> mc.gameRenderer.mainCamera().getFov());
             context.takeScreenshot("3-zoom");
             context.getInput().releaseKey(VantaClient.zoomKey);
             check(zoomed < normal / 3, "zoom: " + normal + " -> " + zoomed);
